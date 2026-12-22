@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e8f1ed" />
+    <meta
+      name="description"
+      content="联邦群岛 Federated Isles：一场能亲手操作的联邦学习实验。三座各有所偏的岛，不交换一条样本，只把 4 个模型参数送到灯塔，看看共同的海图怎样长出来。"
+    />
+    <title>联邦群岛 Federated Isles · 数据留在岛上，见识漂洋过海</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="sky-sun" aria-hidden="true"></div>
+    <div class="margin-rule margin-rule--left" aria-hidden="true">FEDERATED ISLES · EXPERIMENT 003 · EST. 2026</div>
+    <div class="margin-rule margin-rule--right" aria-hidden="true">LOCAL DATA STAYS HOME · PARAMETERS TRAVEL LIGHT</div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="联邦群岛 Federated Isles 首页">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <rect x="2" y="2" width="40" height="40" rx="13" fill="#12303c"/>
+          <circle cx="31.5" cy="12" r="4.5" fill="#ffd05a"/>
+          <path d="M16 23h12l3 12H13l3-12Z" fill="#fbf7e9"/>
+          <path d="M17.8 23v-2.3a4.2 4.2 0 0 1 8.4 0V23" fill="none" stroke="#fbf7e9" stroke-width="2"/>
+          <path d="M20.5 21.3h3v3.2h-3zM22 27h.1M22 27v3" stroke="#ff765b" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M8 37.5c2 1.4 4 1.4 6 0s4-1.4 6 0 4 1.4 6 0 4-1.4 6 0 4 1.4 6 0" fill="none" stroke="#65c6b8" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M11 16.5 7.5 14M33 23l3.5 1.5" stroke="#ffd05a" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+        </svg>
+        <span class="brand-copy"><strong>联邦群岛</strong><small>FEDERATED ISLES</small></span>
+      </a>
+      <p class="topbar-note"><i aria-hidden="true"></i>一场可以亲手操作的联邦学习实验</p>
+      <nav class="topbar-nav" aria-label="页面导航">
+        <button class="top-link" id="aboutBtn" type="button">实验说明 <span aria-hidden="true">?</span></button>
+        <a class="top-link top-link--source" href="https://github.com/Mhnecraot/federated-isles">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-main">
+          <p class="hero-kicker"><span>EXP. 003</span> PRIVACY-PRESERVING MACHINE LEARNING</p>
+          <h1 id="heroTitle">数据留在岛上，<br /><em>见识漂洋过海。</em></h1>
+        </div>
+        <div class="hero-aside">
+          <p>
+            三座岛，各自只见过一小片海。它们不寄出任何一条样本，只把学到的 <strong>4 个数字</strong> 送到灯塔。看看一张共同的海图，怎样被三份局部的见识拼出来。
+          </p>
+        </div>
+      </section>
+
+      <section class="lab" aria-label="联邦学习实验台">
+        <div class="chart-panel">
+          <header class="chart-head">
+            <div class="chart-title">
+              <span class="fig-tag">图 01</span>
+              <div>
+                <h2><span id="seaTitle">月光海</span> · 决策海图</h2>
+                <p id="seaNote">三座岛各守着一个弯道，谁也没见过完整的海岸线。</p>
+              </div>
+            </div>
+            <div class="shape-key" aria-label="点的形状代表种类">
+              <span><i class="mark-key mark-key--circle"></i>月贝</span>
+              <span><i class="mark-key mark-key--triangle"></i>夜礁</span>
+            </div>
+          </header>
+          <div class="chart-wrap" id="chartWrap">
+            <svg class="isles-svg" id="islesChart" viewBox="0 0 720 650" role="img" aria-label="决策海图"></svg>
+          </div>
+          <footer class="chart-foot">
+            <div class="line-key">
+              <span class="line-key__item"><i class="line-swatch line-swatch--global"></i>灯塔共识边界</span>
+              <button class="ghost-button" id="ghostToggle" type="button" aria-pressed="false">
+                <i class="line-swatch line-swatch--ghost" aria-hidden="true"></i>
+                <span>各自为战的边界</span>
+                <b class="toggle-state" id="ghostState">对照：关</b>
+              </button>
+            </div>
+            <div class="island-key" id="islandPills" aria-label="三座岛及各自为战的准确率"></div>
+            <p class="mobile-zone-note" aria-hidden="true">
+              <span><i class="zone-swatch zone-swatch--moon"></i>浅青底 = 模型猜月贝</span>
+              <span><i class="zone-swatch zone-swatch--reef"></i>珊瑚底 = 模型猜夜礁</span>
+            </p>
+          </footer>
+        </div>
+
+        <aside class="pilot-panel" aria-label="灯塔观测台">
+          <header class="pilot-head">
+            <span class="pilot-eyebrow">LIGHTHOUSE CONSOLE · 灯塔观测台</span>
+            <div class="round-counter" aria-label="当前轮次">
+              <span>ROUND</span>
+              <strong id="roundValue">00</strong>
+              <small>/ <span id="roundMax">10</span></small>
+            </div>
+          </header>
+
+          <div class="accuracy-area">
+            <div class="accuracy-number"><span id="accuracyValue">—</span><span class="accuracy-unit">%</span></div>
+            <div class="accuracy-label">
+              群岛共识准确率
+              <span class="info-dot" title="在 9000 条从未参与训练的平衡样本上测得" aria-label="在九千条从未参与训练的平衡样本上测得">i</span>
+            </div>
+            <p class="accuracy-change" id="accuracyChange">升起第一轮共识，看看它会落在哪儿。</p>
+          </div>
+
+          <div class="history-block">
+            <div class="history-head"><span>准确率轨迹</span><span>第 1 轮 → 第 10 轮</span></div>
+            <div class="history-bars" id="historyBars" role="img" aria-label="准确率历史尚未开始"></div>
+          </div>
+
+          <div class="weights-block">
+            <div class="weights-head"><span>灯塔手里的四个数字</span><code>w = [ b, w₁, w₂, w₃ ]</code></div>
+            <div class="weights-row" aria-label="当前全局模型权重">
+              <div><span>b</span><strong id="weightBias">0.00</strong></div>
+              <div><span>w₁</span><strong id="weightX">0.00</strong></div>
+              <div><span>w₂</span><strong id="weightY">0.00</strong></div>
+              <div><span>w₃</span><strong id="weightQ">0.00</strong></div>
+            </div>
+          </div>
+
+          <div class="compare-row" aria-label="各自为战与群岛共识对比">
+            <div class="compare-card">
+              <span>各自为战</span>
+              <strong id="avgLocalValue">87.3<small>%</small></strong>
+              <small>只学自家样本的平均分</small>
+            </div>
+            <div class="compare-gap">
+              <span class="compare-arrow" aria-hidden="true">→</span>
+              <strong id="gainValue">—</strong>
+            </div>
+            <div class="compare-card compare-card--global">
+              <span>群岛共识</span>
+              <strong id="consensusCompare">—<small>%</small></strong>
+              <small id="consensusCaption">十轮后看结果</small>
+            </div>
+          </div>
+
+          <div class="pilot-actions">
+            <button class="primary-button" id="stepBtn" type="button">
+              <span id="stepLabel">升起第一轮共识</span><span class="primary-arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="secondary-actions">
+              <button class="secondary-button" id="autoBtn" type="button" aria-pressed="false"><span id="autoIcon" aria-hidden="true">▶</span><span id="autoLabel">自动航行</span></button>
+              <button class="secondary-button" id="resetBtn" type="button">从头开始</button>
+              <button class="secondary-button" id="newSeaBtn" type="button">换片海 <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+
+          <div class="skew-block">
+            <div class="skew-head">
+              <label for="skewRange">岛屿偏科程度 <small id="skewHint">各看各的海域</small></label>
+              <output id="skewOutput" for="skewRange">100%</output>
+            </div>
+            <input id="skewRange" type="range" min="0" max="100" step="25" value="100" aria-describedby="skewDescription" />
+            <div class="skew-ends"><span>吃遍整片海</span><span>只认自家门口</span></div>
+            <p class="sr-only" id="skewDescription">偏科程度越高，每座岛的样本越集中在自己的海域。改变这个值会用同一片海重新开始实验。</p>
+          </div>
+
+          <div class="dispatch-log">
+            <span class="log-label">灯塔电报</span>
+            <p id="logMessage">三座岛已经各就各位。升起第一轮共识，看看它们如何交换见识。</p>
+          </div>
+
+          <details class="parcel-details" id="parcelDetails">
+            <summary><span>离岛包裹里到底装了什么？</span><span class="summary-plus" aria-hidden="true">＋</span></summary>
+            <div class="parcel-body">
+              <p id="parcelIntro">每轮每座岛只寄出 4 个模型参数。</p>
+              <code id="parcelValue">[ ?, ?, ?, ? ]</code>
+              <span>没有一条原始样本离开岛屿。</span>
+            </div>
+          </details>
+        </aside>
+      </section>
+
+      <section class="lesson" aria-labelledby="lessonTitle">
+        <div class="lesson-intro">
+          <p class="section-kicker">THE SMALL PRINT</p>
+          <h2 id="lessonTitle">“一起学”到底<br />多学了什么？</h2>
+          <p>每座岛只看过局部，单靠自己时容易把局部的规律当成整片海。联邦平均把三份局部的见识揉在一起，于是盲区被其他岛补上了。</p>
+        </div>
+        <ol class="lesson-steps">
+          <li>
+            <span class="step-no">01</span>
+            <div>
+              <h3>各自修炼</h3>
+              <p>每座岛从同一份全局权重出发，只用自己的 36 条记录学一步梯度。数据一步也没有离开岛。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <div>
+              <h3>只寄数字</h3>
+              <p>每座岛把模型变成一条只有 4 个数的向量，交给灯塔。寄出去的是“见识”，不是贝壳本身。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <div>
+              <h3>取长补短</h3>
+              <p>灯塔逐项取平均：<code>w ← Σ nₖwₖ / Σ nₖ</code>，再把新海图广播给每座岛，开始下一轮。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="fine-print" aria-label="实验注解">
+        <p>
+          <strong>为什么偏科会拖后腿？</strong>默认时，西屿只看到左侧海域、中洲只看中间、东岬只看右侧。把滑块拉回左边，三座岛都能看到整片海，各自为战的准确率就会追上来——这也是“非独立同分布数据（Non-IID）”最直观的一课。
+        </p>
+        <p>
+          <strong>诚实声明：</strong>这是一个用于理解的轻量模拟：逻辑回归 + 二次特征、3 个客户端、全量参与、10 轮全批量梯度下降。真实联邦学习还涉及通信开销、掉线、安全聚合与隐私攻击；“只传参数”不等于绝对隐私。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>FEDERATED ISLES © 2026 Mhnecraot · 把复杂的共识，讲成一座能走进去的海。</span>
+      <span>纯前端 · 无依赖 · 无追踪 · <a href="https://github.com/Mhnecraot/federated-isles">源代码</a></span>
+    </footer>
+
+    <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+      <div class="about-paper">
+        <button class="dialog-close" id="aboutClose" type="button" aria-label="关闭实验说明">×</button>
+        <p class="section-kicker">HOW TO SAIL</p>
+        <h2 id="aboutTitle">这是一张会<br />长大的海图。</h2>
+        <ol class="about-list">
+          <li><b>先看岛民的数据。</b>每个点是一枚贝壳或一块礁石。颜色表示它来自哪座岛，圆形是月贝，三角形是夜礁。默认三座岛各只看自家门口的海域。</li>
+          <li><b>升起一轮共识。</b>每座岛用自己的 36 条样本训练一步，把 4 个模型参数交给灯塔；灯塔按样本数加权平均，再广播回来。你可以点「自动航行」看完十轮。</li>
+          <li><b>看海图怎样变形。</b>深色实线是群岛共享的模型边界；开启「各自为战的边界」，可以对照三座岛只学自家样本时的虚线边界。</li>
+          <li><b>动一动「偏科程度」。</b>越靠右，各岛越只相信自己门口的海；越靠左，三岛越像共享同一片海。换片海会换一套随机生成的贝壳样本。</li>
+        </ol>
+        <p class="about-note">准确率在 9,000 条固定的、平衡的留出样本上计算；准确率变化并不保证每一轮都上涨。这个页面是教学模拟，不是生产级联邦学习系统，也不构成隐私保证。</p>
+        <button class="about-close-button" id="aboutCloseBottom" type="button">知道了，去升一轮海图</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

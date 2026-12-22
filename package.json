@@ -1,0 +1,11 @@
+{
+  "name": "federated-isles",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "联邦群岛 — a hand-on federated learning fable with three islands and one lighthouse.",
+  "scripts": {
+    "test": "node tests/federated.test.js"
+  },
+  "license": "MIT"
+}
